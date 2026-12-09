@@ -1,7 +1,9 @@
 package app;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
+import chess.ChessException;
 import chess.ChessMatch;
 import chess.ChessPiece;
 import chess.ChessPostion;
@@ -13,17 +15,27 @@ public class App {
         Scanner sc = new Scanner(System.in);
         ChessMatch chessMatch = new ChessMatch();
 
-        while (true) {
-            UI.printBoard(chessMatch.getPieces());
-            System.out.println();
-            System.out.print("Source: ");
-            ChessPostion source = UI.readChessPostion(sc);
+        try {
+            while (true) {
+                UI.clearScreen();
+                UI.printBoard(chessMatch.getPieces());
+                System.out.println();
+                System.out.print("Source: ");
+                ChessPostion source = UI.readChessPostion(sc);
 
-            System.out.println();
-            System.out.print("Target: ");
-            ChessPostion target = UI.readChessPostion(sc);
+                System.out.println();
+                System.out.print("Target: ");
+                ChessPostion target = UI.readChessPostion(sc);
 
-            ChessPiece capturedPiece = chessMatch.performChessMove(source, target);
+                ChessPiece capturedPiece = chessMatch.performChessMove(source, target);
+            }
+        } catch (ChessException e) {
+            System.out.println(e.getMessage());
+            sc.nextLine();
+        } catch (InputMismatchException e) {
+            System.out.println(e.getMessage());
+            sc.nextLine();
         }
+
     }
 }
