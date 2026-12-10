@@ -23,6 +23,10 @@ public class App {
                 System.out.print("Source: ");
                 ChessPostion source = UI.readChessPostion(sc);
 
+                boolean[][] possibleMoves = chessMatch.possiblesMove(source);
+                UI.clearScreen();
+                UI.printBoard(chessMatch.getPieces(), possibleMoves);
+
                 System.out.println();
                 System.out.print("Target: ");
                 ChessPostion target = UI.readChessPostion(sc);
