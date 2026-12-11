@@ -18,8 +18,8 @@ public class App {
         ChessMatch chessMatch = new ChessMatch();
         List<ChessPiece> captured = new ArrayList<>();
 
-        try {
-            while (true) {
+        while (true) {
+            try {
                 UI.clearScreen();
                 UI.printMatch(chessMatch, captured);
                 System.out.println();
@@ -29,7 +29,6 @@ public class App {
                 boolean[][] possibleMoves = chessMatch.possiblesMove(source);
                 UI.clearScreen();
                 UI.printBoard(chessMatch.getPieces(), possibleMoves);
-
                 System.out.println();
                 System.out.print("Target: ");
                 ChessPostion target = UI.readChessPostion(sc);
@@ -39,14 +38,14 @@ public class App {
                 if (capturedPiece != null) {
                     captured.add(capturedPiece);
                 }
-            }
-        } catch (ChessException e) {
-            System.out.println(e.getMessage());
-            sc.nextLine();
-        } catch (InputMismatchException e) {
-            System.out.println(e.getMessage());
-            sc.nextLine();
-        }
 
+            } catch (ChessException e) {
+                System.out.println(e.getMessage());
+                sc.nextLine();
+            } catch (InputMismatchException e) {
+                System.out.println(e.getMessage());
+                sc.nextLine();
+            }
+        }
     }
 }
